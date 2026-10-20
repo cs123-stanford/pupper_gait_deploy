@@ -122,8 +122,9 @@ inline void parse_trick_motion(const Json &trick, const Json &motion, int n_join
  */
 class ClipPlayer {
  public:
-  void reset() {
-    clip_ = 0;
+  /** Start over from clip `start` (the first clip by default). */
+  void reset(int start = 0) {
+    clip_ = start;
     t0_ = 0.0;
     holding_ = false;
     queue_.clear();

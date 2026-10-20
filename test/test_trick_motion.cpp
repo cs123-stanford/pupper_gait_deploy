@@ -116,6 +116,14 @@ int main() {
       std::printf("unknown clip was accepted\n");
       failures++;
     }
+    // start_clip: an activation that starts from clip C plays C, then its next (B).
+    p.reset(m.clip_index("C"));
+    const int f0 = p.frame(m, 0.0), f1 = p.frame(m, 0.55);
+    if (f0 != 14 || m.clips[p.clip()].name != "B" || f1 != 9) {
+      std::printf("reset(C): frames %d then %d in %s, expected 14 then 9 in B\n", f0, f1,
+                  m.clips[p.clip()].name.c_str());
+      failures++;
+    }
   }
 
   std::printf(failures ? "FAILED (%d)\n" : "trick motion: all checks passed\n", failures);

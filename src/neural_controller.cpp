@@ -347,9 +347,23 @@ controller_interface::CallbackReturn NeuralController::on_activate(
   rt_cmd_pose_ptr_ =
       realtime_tools::RealtimeBuffer<std::shared_ptr<geometry_msgs::msg::Pose>>(nullptr);
 
-  // A trick starts over from its first clip, aligned to the current heading.
+  // A trick starts over, aligned to the current heading, from its first clip or from
+  // the start_clip parameter (read now, so it can be set while the trick is inactive).
   trick_yaw_set_ = false;
-  clip_player_.reset();
+  int start_clip = 0;
+  if (use_trick_) {
+    const std::string name = param_listener_->get_params().start_clip;
+    if (!name.empty()) {
+      const int idx = trick_.clip_index(name);
+      if (idx >= 0) {
+        start_clip = idx;
+      } else {
+        RCLCPP_WARN(get_node()->get_logger(), "start_clip '%s' is not a clip of this trick; starting from the first clip",
+                    name.c_str());
+      }
+    }
+  }
+  clip_player_.reset(start_clip);
   rt_clip_request_ptr_ =
       realtime_tools::RealtimeBuffer<std::shared_ptr<std_msgs::msg::String>>(nullptr);
   last_clip_request_ = nullptr;

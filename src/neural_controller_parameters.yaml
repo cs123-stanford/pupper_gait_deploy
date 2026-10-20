@@ -34,6 +34,13 @@ neural_controller:
       description: "For jump-slot policies: if > 0, replaces the JSON's walk/run speed cap on vx and vy, so the policy can run without the run button. 0 keeps the walk/run caps",
     }
 
+  start_clip:
+    {
+      type: string,
+      default_value: "",
+      description: "For trick policies with clips: the clip the next activation starts from (read at activation). Empty starts from the first clip. Lets a trick that handed the legs to another controller be re-entered at its exit clip, e.g. a spider standing back up",
+    }
+
   reference_tricks:
     {
       type: bool,
